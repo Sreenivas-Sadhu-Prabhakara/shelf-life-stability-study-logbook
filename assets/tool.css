@@ -1,0 +1,104 @@
+/* shelf-life-stability-study-logbook — tool-specific layer on top of the shared kit.
+   The report block at the bottom is the printed artifact: @media print drops everything
+   except the report, so what comes out of the printer is the basis and nothing else. */
+
+.banner { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:var(--radius); padding:16px 18px; margin:24px 0 8px; }
+.banner.bad { border-left-color:var(--bad); }
+.banner h2 { margin:0 0 8px; font-size:1rem; }
+.banner p { margin:0 0 8px; font-size:.9rem; color:var(--ink-2); }
+.banner p:last-child { margin-bottom:0; }
+.banner code { font-family:var(--mono); font-size:.85em; background:var(--surface-2); padding:1px 5px; border-radius:5px; }
+
+.jump { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
+.jump a { font-family:var(--mono); font-size:.74rem; padding:5px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-2); }
+.jump a:hover { color:var(--ink); border-color:var(--ink-3); text-decoration:none; }
+
+section.card { margin:18px 0; scroll-margin-top:66px; }
+section.card h2 .tagline { font-family:var(--mono); font-size:.68rem; font-weight:500; color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em; margin-left:6px; }
+section.card h3 { margin:22px 0 6px; font-size:1rem; }
+.sub { margin:-6px 0 16px; font-size:.88rem; color:var(--ink-2); max-width:78ch; }
+.src { font-size:.78rem; color:var(--ink-3); margin:10px 0 0; max-width:78ch; }
+.err { color:var(--bad); font-size:.82rem; margin:4px 0; }
+.ok-note { font-size:.82rem; color:var(--ok); align-self:center; }
+.row3 { display:grid; grid-template-columns:1fr; gap:12px; }
+@media (min-width:760px){ .row3 { grid-template-columns:repeat(3,1fr); } }
+.inline-field { display:flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600; color:var(--ink-2); }
+.inline-field select { width:auto; }
+.studybar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 18px; }
+.studybar .btn { padding:8px 12px; font-size:.84rem; }
+.checkline { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line); font-size:.9rem; }
+.checkline input { margin-top:4px; width:auto; }
+.checkline .hint { color:var(--ink-3); font-weight:400; font-size:.8rem; }
+.checkline p { margin:4px 0 0; }
+
+/* ---- editable grids ---- */
+.tablewrap { overflow-x:auto; margin:0 -4px; }
+table.grid { width:100%; border-collapse:collapse; font-size:.88rem; min-width:620px; }
+table.grid th { text-align:left; font-size:.74rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); font-weight:700; padding:0 6px 7px; border-bottom:1px solid var(--line-2); vertical-align:bottom; }
+table.grid td { padding:6px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.grid input, table.grid select { padding:8px 9px; font-size:.88rem; }
+table.grid input.num { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+table.grid td.state, table.grid td.mono { font-size:.8rem; }
+table.grid td.mono { font-family:var(--mono); font-size:.74rem; color:var(--ink-2); white-space:nowrap; }
+table.grid tbody tr:last-child td { border-bottom:none; }
+.empty { color:var(--ink-3); font-size:.86rem; font-style:italic; padding:14px 6px; }
+.del { font:inherit; font-size:.9rem; line-height:1; cursor:pointer; border:1px solid var(--line-2); background:var(--surface); color:var(--ink-3); border-radius:7px; padding:7px 10px; }
+.del:hover:not(:disabled) { color:var(--bad); border-color:var(--bad); }
+.del:disabled { opacity:.4; cursor:not-allowed; }
+.limpair { display:flex; gap:6px; }
+.limpair input { min-width:0; }
+.why { font-size:.76rem; color:var(--ink-3); margin:3px 0 0; line-height:1.4; }
+.val { font-family:var(--mono); font-size:.86rem; font-weight:700; color:var(--ink); display:block; margin:4px 0 0; }
+
+.chip { font-family:var(--mono); font-size:.68rem; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); display:inline-block; margin:0 4px 3px 0; }
+.chip.ok { color:var(--ok); border-color:color-mix(in srgb,var(--ok) 40%,var(--line)); }
+.chip.warn { color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,var(--line)); }
+.chip.bad { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 45%,var(--line)); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); font-weight:700; }
+
+/* ---- the results matrix ---- */
+table.matrix td.pullhead { white-space:nowrap; background:var(--surface-2); font-size:.9rem; }
+table.matrix td.cellstate { min-width:170px; }
+table.matrix tr.moot td { opacity:.55; }
+
+/* ---- derived ---- */
+.result-primary.blocked { background:color-mix(in srgb,var(--bad) 8%,var(--surface)); border-color:color-mix(in srgb,var(--bad) 35%,var(--line)); }
+.result-primary.blocked .v { color:var(--bad); font-size:1.5rem; }
+ul.blocks { margin:14px 0; padding-left:20px; }
+ul.blocks li { color:var(--ink-2); font-size:.88rem; margin:6px 0; }
+.basis { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:700px){ .basis { grid-template-columns:repeat(3,1fr); } }
+.basis > div { background:var(--surface-2); border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+.basis .k { font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); font-weight:700; }
+.basis .v2 { font-size:1rem; font-weight:700; margin:2px 0; }
+.plan-block { border:1px solid var(--line); border-left:3px solid var(--tool); border-radius:var(--radius); padding:14px 16px; margin:14px 0; background:var(--surface); }
+.plan-block.blocked { border-left-color:var(--bad); }
+.plan-block h3 { margin:0 0 4px; font-size:1rem; }
+.plan-block .why { margin:0 0 10px; font-size:.84rem; }
+.plan-block .field { margin:0; }
+.errs { margin:8px 0; }
+
+/* ---- the report ---- */
+.report { border:1px solid var(--line-2); border-radius:var(--radius); padding:18px 20px; margin:18px 0 0; background:var(--surface); }
+.rephead h3 { margin:0 0 4px; font-size:1.05rem; }
+.repsec { border-top:1px solid var(--line); margin:18px 0 0; padding-top:14px; }
+.repsec h4 { margin:0 0 10px; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-3); }
+.repsec .result-primary { margin-bottom:12px; }
+dl.kv { display:grid; grid-template-columns:1fr; gap:2px 14px; margin:0; font-size:.88rem; }
+@media (min-width:620px){ dl.kv { grid-template-columns:minmax(160px,auto) 1fr; } }
+dl.kv dt { color:var(--ink-3); font-size:.8rem; padding-top:2px; }
+dl.kv dd { margin:0 0 6px; color:var(--ink); }
+dl.kv dd.err { color:var(--bad); font-family:var(--mono); font-size:.78rem; }
+tr.superseded td { opacity:.6; text-decoration:line-through; }
+tr.superseded td:last-child, tr.superseded td:nth-child(7) { text-decoration:none; }
+
+@media print {
+  .topbar, .hero, .banner, .jump, .prose, .foot, .btnrow, .studybar { display:none !important; }
+  section.card:not(#report) { display:none !important; }
+  #report .sub, #report .src { display:none; }
+  .report { border:none; padding:0; }
+  .tablewrap { overflow:visible; }
+  table.grid { min-width:0; font-size:.72rem; }
+  table.matrix td.cellstate { min-width:0; }
+  .repsec { break-inside:avoid; }
+  body { background:#fff; color:#000; font-size:11pt; }
+}

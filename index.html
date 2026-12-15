@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Shelf-life &amp; stability study logbook · Open MSME</title>
+  <meta name="description" content="Schedule stability pull points, log pH, water-activity, micro and organoleptic results against your own sourced limits, and derive a best-before date that shows every pull point it rests on. Free, offline, for food MSMEs in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Shelf-life &amp; stability study logbook · Open MSME">
+  <meta property="og:description" content="A defensible best-before date, or an honest refusal to give one. Your limits, your sources, every pull point on the report.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">shelf-life study</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Food &amp; beverage · India &amp; Philippines</div>
+        <h1>Shelf-life &amp; stability study logbook</h1>
+        <p class="lede">Schedule the pull points, log every result against <em>your</em> acceptance limits from <em>your</em> standard, and get a best-before date that prints the whole basis it rests on — or a plain refusal and a count of what is still untested.</p>
+        <div class="who">
+          <span class="pill">Packaged food, bakery, beverage, sauce &amp; pickle</span>
+          <span class="pill reg">FSSAI labelling · FDA-PH registration</span>
+          <span class="pill">Runs offline in your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="banner bad">
+        <h2>Read this before you put a date on a label</h2>
+        <p><strong>This tool ships no limit, no threshold and no example study — not one.</strong> No micro criterion, no pH band, no water-activity cut-off, no pull-point schedule, no acceleration factor. A best-before date derived here goes on a label and somebody eats the product on the strength of it; a seeded limit that is too loose, or a borrowed Q<sub>10</sub>, produces a confident date for food that has already spoiled. Every acceptance limit is <strong>yours</strong>, loaded from your own standard or your lab's specification and stamped with that source. A limit with no source recorded is <strong>unverified</strong>, and this tool refuses to derive anything from it.</p>
+        <p><strong>A missing result is never a pass.</strong> While any scheduled pull point in the governing part of the study is untested, overdue or unjudgeable, no shelf life is issued and the count of what is outstanding is printed instead.</p>
+        <p><strong>An accelerated study is not extrapolated on an assumed model.</strong> Without a kinetic model and an acceleration factor that <em>you</em> supply and source, the tool reports the observed result at each pull point and nothing more.</p>
+        <p><strong>The study report is this tool's own working layout</strong>, not a reproduction of any prescribed form. The layout lives in exactly one file, <code>assets/data.js</code>. Check it against the form your authority or customer actually asks for before you file it.</p>
+      </div>
+
+      <nav class="jump" aria-label="Sections">
+        <a href="#study">Study</a>
+        <a href="#sources">Sources</a>
+        <a href="#limits">Limits</a>
+        <a href="#pulls">Pull points</a>
+        <a href="#record">Record a result</a>
+        <a href="#grid">Results</a>
+        <a href="#derived">Derived shelf life</a>
+        <a href="#report">Study report</a>
+        <a href="#log">Entry log</a>
+      </nav>
+
+      <section class="card" id="study">
+        <h2>Study <span class="tagline">product, batch, design</span></h2>
+        <p class="sub">One study per product and batch. A study is never deleted once anything has been logged against it — the log is the evidence.</p>
+        <div class="studybar">
+          <label class="inline-field" for="study-pick">Open study
+            <select id="study-pick"></select>
+          </label>
+          <button class="btn ghost" id="study-new" type="button">New study</button>
+          <button class="btn ghost" id="study-drop" type="button">Remove this study</button>
+        </div>
+        <div id="study-fields"></div>
+        <h3>Instruments named on the report</h3>
+        <p class="sub" id="inst-caveat"></p>
+        <div id="instruments"></div>
+      </section>
+
+      <section class="card" id="sources">
+        <h2>Your standards and specifications <span class="tagline">where every limit comes from</span></h2>
+        <p class="sub">List the documents your acceptance limits are taken from — your finished-product specification, your customer's specification, your lab's report, a published standard you hold a copy of. Every limit below must name one of these. This tool adds none of its own.</p>
+        <div class="tablewrap"><table class="grid" id="src-table"></table></div>
+        <button class="btn ghost" id="src-add" type="button">Add a source</button>
+      </section>
+
+      <section class="card" id="limits">
+        <h2>Acceptance limits <span class="tagline">the parameters you test</span></h2>
+        <p class="sub">A parameter is due at <strong>every</strong> pull point in this study. Set the shape of the limit, the value from your source, and which source it came from. A limit with no source cannot judge a result.</p>
+        <div class="tablewrap"><table class="grid" id="param-table"></table></div>
+        <button class="btn ghost" id="param-add" type="button">Add a parameter</button>
+        <div id="param-status"></div>
+      </section>
+
+      <section class="card" id="pulls">
+        <h2>Pull points <span class="tagline">the schedule</span></h2>
+        <p class="sub">Whole days from day 0 (the start date above). Your schedule, from your own study protocol — this tool prescribes no interval and no study duration.</p>
+        <div class="tablewrap"><table class="grid" id="pull-table"></table></div>
+        <button class="btn ghost" id="pull-add" type="button">Add a pull point</button>
+      </section>
+
+      <section class="card" id="record">
+        <h2>Record a result <span class="tagline">appended, never edited</span></h2>
+        <p class="sub">Entries are appended to the log and cannot be changed or deleted. A mistake is corrected by a <em>new</em> entry that supersedes the original, with a reason; both stay on the report. The recording time is this device's clock and is not editable; the date tested is what you assert, and the two are printed separately.</p>
+        <div id="record-form"></div>
+      </section>
+
+      <section class="card" id="grid">
+        <h2>Results at every scheduled pull point</h2>
+        <p class="sub">Every pull point × every parameter. <strong>Not tested</strong>, <strong>overdue</strong>, <strong>cannot judge</strong> and <strong>conflicting</strong> are each shown as themselves — none of them is a pass.</p>
+        <div id="grid-out"></div>
+      </section>
+
+      <section class="card" id="derived">
+        <h2>Derived shelf life</h2>
+        <div id="derived-out"></div>
+      </section>
+
+      <section class="card" id="report">
+        <h2>Study report</h2>
+        <p class="sub">The report <em>is</em> the basis: every pull point, every limit, every source and every correction the derivation touched. Print it for the dossier, or download the whole logbook as JSON for your own backup.</p>
+        <div class="btnrow">
+          <button class="btn primary" id="print" type="button">Print / save as PDF</button>
+          <button class="btn ghost" id="export" type="button">Download logbook JSON</button>
+          <button class="btn ghost" id="import" type="button">Restore from JSON</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+        <p class="src" id="io-note"></p>
+        <div id="report-out" class="report"></div>
+      </section>
+
+      <section class="card" id="log">
+        <h2>Entry log <span class="tagline">append-only</span></h2>
+        <div id="log-out"></div>
+      </section>
+
+      <section class="prose">
+        <h2>How the derivation works</h2>
+        <p>The tool holds a grid: every scheduled <strong>pull point</strong> down one side, every <strong>parameter</strong> across the other. Each cell is in exactly one state — tested and passing, tested and failing, tested but unjudgeable, no limit loaded, conflicting, overdue, or not yet due. Only a <em>tested pass</em> counts as evidence that the product survived to that pull point.</p>
+        <p><strong>The earliest failure governs, and nothing after it counts.</strong> If any parameter fails at day D, the product had failed by day D. The supportable life is the last pull point before D at which <em>everything</em> passed — not D itself, not the average of the failures, and not a later pull point where the parameter appears to recover. A reading that climbs back inside the limit after a failure does not buy back a single day.</p>
+        <p><strong>While anything is outstanding, nothing is issued.</strong> Any untested, overdue, unjudgeable or conflicting cell at or before the governing pull point blocks the derivation, and the tool prints how many such results are outstanding. Pull points <em>after</em> a failure are moot — the product had already failed — so they are not counted against you.</p>
+        <p><strong>With every pull point passed, the answer is the longest tested interval and not one day more.</strong> A study that ran to day 90 is evidence for 90 days. It is not evidence for 100, for "about four months", or for anything the marketing would prefer.</p>
+        <p><strong>Accelerated studies.</strong> Reading a real-time shelf life off an accelerated study rests on a kinetic model and an acceleration factor. Those are yours — from your own Q<sub>10</sub> determination or your lab's report — and the tool has none. Without them it reports the observed result at each pull point and refuses to extrapolate. With them, the model, the factor and its source are printed on the face of the report beside the number, and the extrapolated days are rounded <strong>down</strong> to a whole day; a shelf life is never rounded up.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions, arithmetic and what is not here</summary>
+          <p><strong>Nothing is seeded.</strong> No limit, no criterion, no interval, no acceleration factor, no example study. Examples get copied, and a copied limit on somebody else's product is how a wrong date gets onto a label.</p>
+          <p><strong>Exact decimals.</strong> Limits and results are parsed as exact decimals over big integers and compared as intervals — never as binary floats. A qualified result such as <code>&lt;10</code> or <code>&gt;100</code> is kept as the interval of values it could be: <code>&lt;10</code> against a limit of ≤100 is a pass because every possible value is inside, while <code>&lt;1000</code> against a limit of ≤100 is <strong>cannot judge</strong>, because the true value may be either side of the limit. Micro counts written as <code>1e5</code>, <code>1.5x10^4</code> or <code>2.2×10³</code> are accepted. A result the tool cannot parse is refused at entry rather than stored as zero.</p>
+          <p><strong>Days, not months.</strong> Pull points are whole days from day 0 and the derived date is day 0 plus the shelf life in days, on the civil calendar. Months are not used, because "three months" is a different number of days depending on where it starts.</p>
+          <p><strong>Every parameter is due at every pull point.</strong> The tool has no per-pull-point test plan: if you have set up a parameter, a result is expected for it at each scheduled pull. That is the conservative reading, and it is why an untested parameter shows as outstanding.</p>
+          <p><strong>Append-only, not tamper-evident.</strong> There is no edit path and no delete path for a log entry, corrections supersede rather than overwrite, the recording stamp comes from the device clock and is never editable, and totals are replayed from the log rather than stored. That is an append-only register. It is <em>not</em> cryptographically tamper-evident: anyone who can reach this browser's local storage can alter the stored file directly, and this tool would not detect it. Keep the printed report and the JSON export as your record.</p>
+          <p><strong>Your data stays here.</strong> Everything is held in this browser's local storage on this device. There is no account, no server and no network call of any kind, so nothing syncs between devices or browsers — a study logged on the shop computer is not on the phone. Anyone with access to this browser profile can read the logbook. Use the JSON download for backup.</p>
+        </details>
+
+        <h2>The rules this tool names</h2>
+        <p>It names two real requirements and asserts nothing else about either of them — no regulation number, no clause, no prescribed study design, no prescribed limit, no fee, no deadline, no penalty. The reference fields on the study are yours to fill in from the text you are actually working from.</p>
+        <ul>
+          <li><strong>Food Safety and Standards (Labelling and Display) Regulations, 2020</strong> (made under the Food Safety and Standards Act, 2006) — requires a date declaration on packaged food. The regulations require the declaration; they do not tell you what the date is. The basis for the number is the manufacturer's own, and that basis is what this logbook records.</li>
+          <li><strong>FDA Philippines — product registration: stability / shelf-life substantiation</strong> (the Agency constituted under the Food and Drug Administration Act of 2009, Republic Act No. 9711) — a registration dossier for a processed food product is expected to carry data substantiating the shelf life claimed on the label. This tool produces that study record; it does not assert what the Agency currently requires. <strong>Check current rules.</strong></li>
+        </ul>
+
+        <h2>Alongside this tool</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/mithai-tray-date-festival-production/">Mithai tray-date &amp; festival production planner</a> — prints a dated best-before card per tray and deliberately refuses to seed any shelf life. <strong>This logbook is where that number is supposed to come from.</strong></li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/nutrition-panel-builder/">Nutrition panel builder</a> — the rest of the label the date goes on.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/fssai-annual-return-d1-d2-filer/">FSSAI annual return D1/D2 filer</a> — the annual return for the licence under which you sell it.</li>
+        </ul>
+
+        <div class="note">A logbook and a derivation, not an approval. It does not make you compliant, registered or certified, it does not replace your laboratory, and it decides nothing about your product that your own limits and your own results do not already say.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/stability.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

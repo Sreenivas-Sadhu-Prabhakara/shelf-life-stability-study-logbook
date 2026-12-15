@@ -1,0 +1,6 @@
+{
+  "name": "shelf-life-stability-study-logbook",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}
