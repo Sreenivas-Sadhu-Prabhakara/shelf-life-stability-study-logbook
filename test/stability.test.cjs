@@ -521,3 +521,17 @@ test("a study with no storage condition derives nothing — a shelf life without
   assert.equal(a.shelfLife, null);
   assert.match(a.blocks.join(" | "), /storage condition not recorded/);
 });
+
+/* ---- law update, 22 December 2026 audit: what the derived date is called ---- */
+test("the derived date is an expiry / use-by date, never only 'best before'", () => {
+  assert.match(D.DATE_TERM, /expiry/i);
+  assert.match(D.DATE_TERM, /use-by/i);
+  assert.doesNotMatch(D.DATE_TERM, /best before/i);
+  assert.match(D.DATE_TERM_NOTE, /5\(10\)\(a\)/);
+  assert.match(D.DATE_TERM_NOTE, /AO 2014-0030/);
+  const fssai = D.INSTRUMENTS.find((i) => i.id === "fssai-label");
+  assert.match(fssai.what, /Expiry.*Use by/);
+  assert.match(fssai.what, /optional/);
+  const app = require("node:fs").readFileSync(require.resolve("../assets/app.js"), "utf8");
+  assert.doesNotMatch(app, /Best before for batch/);
+});

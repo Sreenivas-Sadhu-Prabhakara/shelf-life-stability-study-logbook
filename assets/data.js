@@ -7,7 +7,7 @@
  *
  * NOTHING about anybody's product is shipped here. No micro criterion, no pH threshold, no
  * water-activity limit, no pull-point schedule, no acceleration factor, no example study.
- * A best-before date derived from this tool goes on a label and somebody eats the product on
+ * An expiry / use-by date derived from this tool goes on a label and somebody eats the product on
  * the strength of it. A seeded limit that is too loose, or a seeded Q10 that is too big,
  * produces a confident date for food that has already spoiled. Every acceptance limit here
  * is the operator's, loaded from their own standard or their lab's specification and stamped
@@ -32,7 +32,9 @@
       id: "fssai-label",
       name: "Food Safety and Standards (Labelling and Display) Regulations, 2020",
       madeUnder: "Food Safety and Standards Act, 2006",
-      what: "Requires a date declaration — “best before” / “use by” — on packaged food. " +
+      what: "Requires the date of manufacture or packing AND an “Expiry” or “Use by” date, " +
+        "together, on packaged food (regulation 5(10)); “Best before” may only be added as " +
+        "optional extra information. " +
         "The regulations require the declaration; they do not tell you what the date is. " +
         "The basis for the number is the manufacturer's own, and that basis is what this " +
         "logbook records.",
@@ -43,7 +45,9 @@
       name: "FDA Philippines — product registration: stability / shelf-life substantiation",
       madeUnder: "Food and Drug Administration Act of 2009 (Republic Act No. 9711)",
       what: "A registration dossier for a processed food product is expected to carry data " +
-        "substantiating the shelf life claimed on the label. This logbook produces that " +
+        "substantiating the shelf life claimed on the label. The label date is an expiry, " +
+        "use-by or consume-before date (AO 2014-0030, VI.A.8); “best before” is not one of " +
+        "the terms the order names. This logbook produces that " +
         "study record; it does not assert what the Agency currently requires.",
       market: "Philippines"
     }
@@ -56,6 +60,20 @@
     { id: "dated", label: "Date / version of that text", hint: "as printed on it" },
     { id: "authority", label: "Licensing or registering authority you file with", hint: "office name" }
   ];
+
+  /* ---- what the derived date is called — sourced, checked 22 December 2026 ----------
+     India: Labelling and Display Regulations 2020, reg. 5(10)(a) — "Expiry" or "Use by" is
+     mandatory, with the date of manufacture or packing; "Best before" is optional extra
+     wording only. Compendium of 4 December 2026:
+     https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf
+     Philippines: AO 2014-0030, VI.A.8 — expiry / use-by / consume-before date; "best before" is
+     not among the terms named: https://www.fda.gov.ph/administrative-order-no-2014-0030/
+     Neither rule changed in 2026, so no switch date applies. */
+  var DATE_TERM = "Expiry / use-by date";
+  var DATE_TERM_NOTE = "Print it as an “Expiry” or “Use by” date. In India it goes with the date of " +
+    "manufacture or packing, and “Best before” may only be added as optional extra wording " +
+    "(Labelling and Display Regulations 2020, reg. 5(10)(a)); in the Philippines use expiry, use-by " +
+    "or consume-before — “best before” is not one of the terms AO 2014-0030 (VI.A.8) names.";
 
   var LAYOUT_CAVEAT =
     "The study report below is THIS TOOL'S OWN working layout. It is not a reproduction of " +
@@ -108,8 +126,8 @@
     pending:       { label: "Not yet due",          chip: "warn", clear: false, blocks: true,  note: "Scheduled, not due yet, no result. The study is still running." }
   };
 
-  /* Rounding: a shelf life in days is always rounded DOWN to a whole day. Rounding a
-     best-before date up extends it past what the study tested. */
+  /* Rounding: a shelf life in days is always rounded DOWN to a whole day. Rounding an
+     expiry / use-by date up extends it past what the study tested. */
   var ROUNDING = "down to a whole day (a shelf life is never rounded up)";
 
   var api = {
@@ -117,6 +135,8 @@
     INSTRUMENTS: INSTRUMENTS,
     INSTRUMENT_FIELDS: INSTRUMENT_FIELDS,
     LAYOUT_CAVEAT: LAYOUT_CAVEAT,
+    DATE_TERM: DATE_TERM,
+    DATE_TERM_NOTE: DATE_TERM_NOTE,
     REPORT_LAYOUT: REPORT_LAYOUT,
     PARAM_KINDS: PARAM_KINDS,
     STATES: STATES,

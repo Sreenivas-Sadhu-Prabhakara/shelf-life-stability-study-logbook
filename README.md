@@ -1,7 +1,7 @@
 # Shelf-life &amp; stability study logbook
 
 Schedule the pull points, log every result against **your** acceptance limits from **your**
-standard, and get a best-before date that prints the whole basis it rests on — or a plain
+standard, and get an expiry / use-by date that prints the whole basis it rests on — or a plain
 refusal and a count of what is still untested. Runs entirely in your browser: no account,
 no server, no network call of any kind. Part of the **Open MSME** family of free tools for
 micro and small businesses in **India and the Philippines**.
@@ -12,7 +12,7 @@ Live tool: <https://sreenivas-sadhu-prabhakara.github.io/shelf-life-stability-st
 
 **This tool ships no limit, no threshold and no example study — not one.** No micro
 criterion, no pH band, no water-activity cut-off, no pull-point schedule, no acceleration
-factor, no worked example. A best-before date derived here goes on a label and somebody
+factor, no worked example. An expiry / use-by date derived here goes on a label and somebody
 eats the product on the strength of it. A seeded limit that is too loose, or a borrowed
 Q<sub>10</sub>, produces a confident date for food that has already spoiled — and an
 example is worse than useless, because users copy the numbers out of it. So **every
@@ -94,19 +94,21 @@ JSON for your own backup.
 ## Who it's for
 
 Packaged-food, bakery, beverage and sauce/pickle manufacturers who must put a defensible
-best-before or expiry date on a label, and who need a study to stand behind the number when
+expiry or use-by date on a label, and who need a study to stand behind the number when
 a product spoils early or an auditor, a buyer or a registration officer asks what the date
 was based on.
 
 ## The named rules it implements
 
-It names two real requirements and asserts nothing else about either — no regulation number,
-no clause, no prescribed study design, no prescribed limit, no fee, no deadline, no penalty.
+It names two real requirements. The only thing it asserts about them is what the derived date
+is called on a label (row 3, sourced). No prescribed study design, limit, fee, deadline or
+penalty is asserted.
 
 | Rule | What this tool does with it | Status |
 |---|---|---|
-| **Food Safety and Standards (Labelling and Display) Regulations, 2020** (made under the Food Safety and Standards Act, 2006) | Named as the instrument requiring a date declaration on packaged food. The regulations require the declaration; they do not tell you what the date is — the basis for the number is the manufacturer's own, and this logbook records that basis | Named only. **No regulation number, clause, date format, wording or penalty is asserted.** The reference, version and authority are fields you fill in from your own copy |
+| **Food Safety and Standards (Labelling and Display) Regulations, 2020** (made under the Food Safety and Standards Act, 2006) | Named as the instrument requiring a date declaration on packaged food. The regulations require the declaration; they do not tell you what the date is — the basis for the number is the manufacturer's own, and this logbook records that basis | Named. Only the date wording of reg. 5(10)(a) is asserted (next rows but one); **no date format or penalty is asserted.** The reference, version and authority are fields you fill in from your own copy |
 | **FDA Philippines — product registration: stability / shelf-life substantiation** (Agency constituted under the Food and Drug Administration Act of 2009, Republic Act No. 9711) | Produces the study record that substantiates a shelf life claimed on the label | Named only. **No circular number, prescribed study duration, pull-point interval or acceptance limit is asserted.** **Check current rules** |
+| **What the derived date is called** — India: Labelling and Display Regulations 2020, reg. 5(10)(a) ([compendium of 4 December 2026](https://www.fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf)); Philippines: AO 2014-0030, VI.A.8 ([FDA Philippines](https://www.fda.gov.ph/administrative-order-no-2014-0030/)) | The derived date is shown as an **“Expiry / use-by date”**. In India it goes with the date of manufacture or packing and “Best before” may only be optional extra wording; in the Philippines the terms are expiry, use-by or consume-before, and “best before” is not one of them | Checked 22 December 2026. Neither rule changed in 2026. The date format each country prescribes is **not** applied by this tool — check it on the label |
 | Micro criteria, pH, water activity, moisture, organoleptic criteria | Yours, loaded from your own standard or your lab's specification and stamped with that source | **Nothing is seeded.** No default, no example, no table. An unsourced limit is unverified and judges nothing |
 | Pull-point schedule and study duration | Yours, from your own protocol | **Nothing is seeded.** No interval is suggested |
 | Kinetic model and acceleration factor | Yours, with a source | **Nothing is seeded.** Without all three the tool refuses to extrapolate |

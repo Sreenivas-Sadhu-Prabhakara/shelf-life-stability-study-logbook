@@ -82,7 +82,7 @@
   }
   function $(sel) { return document.querySelector(sel); }
   function clear(n) { while (n && n.firstChild) n.removeChild(n.firstChild); }
-  /* Every <option> gets an explicit value, placeholder included: an option without one
+  /* Every option element gets an explicit value, placeholder included: an option without one
      submits its own label text, so a label like "— pick a parameter —" becomes the value. */
   function option(value, label) { var o = el("option", null, label); o.value = value; return o; }
   function chip(kind, text) { return el("span", "chip " + kind, text); }
@@ -479,6 +479,7 @@
       return el("p", "empty", "Nothing to show yet — set up the pull points and the parameters first.");
     }
     var wrap = el("div", "tablewrap");
+    wrap.tabIndex = 0;   // a scrolling box must be reachable by keyboard
     var table = el("table", "grid matrix");
     var thead = el("thead"), hr = el("tr");
     hr.appendChild(el("th", null, "Pull point"));
@@ -537,11 +538,12 @@
       } else if (a.shelfLife.kind === "extrapolated") {
         sub.textContent = "Extrapolated from " + a.shelfLife.observedDays + " observed days at " + s.condition +
           ", acceleration factor × " + a.extrapolation.factorText + ", rounded " + a.shelfLife.rounding + ". " +
-          (a.shelfLife.batchDateIso ? "Best before for batch " + (s.batch || "—") + ": " + a.shelfLife.batchDateIso + "." : "");
+          (a.shelfLife.batchDateIso ? D.DATE_TERM + " for batch " + (s.batch || "—") + ": " + a.shelfLife.batchDateIso + "." : "");
       } else {
-        sub.textContent = "Observed. " + (a.shelfLife.batchDateIso ? "Best before for batch " + (s.batch || "—") + ": " + a.shelfLife.batchDateIso + "." : "");
+        sub.textContent = "Observed. " + (a.shelfLife.batchDateIso ? D.DATE_TERM + " for batch " + (s.batch || "—") + ": " + a.shelfLife.batchDateIso + "." : "");
       }
       ok.appendChild(sub);
+      if (a.shelfLife.batchDateIso) ok.appendChild(el("div", "sub", D.DATE_TERM_NOTE));
       host.appendChild(ok);
     } else {
       var no = el("div", "result-primary blocked");
@@ -625,6 +627,7 @@
   function buildLog(a) {
     var s = cur();
     var wrap = el("div", "tablewrap");
+    wrap.tabIndex = 0;
     var table = el("table", "grid");
     var tb = headRow(table, ["#", "Recorded (device clock)", "Date tested", "Pull point", "Parameter", "Result", "Status", "Late", "Correction"]);
     if (!a.log.entries.length) { emptyRow(tb, 9, "Log empty — nothing has been recorded for this study."); wrap.appendChild(table); return wrap; }
@@ -725,6 +728,7 @@
     if (id === "limits") {
       if (!a.limits.length) return null;
       var wrap = el("div", "tablewrap"), t = el("table", "grid");
+      wrap.tabIndex = 0;
       var tb = headRow(t, ["Parameter", "Limit", "Unit", "Source", "Status"]);
       a.limits.forEach(function (L) {
         var tr = el("tr");
