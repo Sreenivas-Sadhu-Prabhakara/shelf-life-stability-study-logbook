@@ -23,7 +23,7 @@
 
   /* ---- the instruments ---------------------------------------------------------------
      The catalog entry for this tool names two real requirements. This file names them and
-     NOTHING else about them: no regulation number, no clause, no schedule, no prescribed
+     nothing else about them but the date-wording clauses (see DATE_TERM below): no schedule, no prescribed
      study duration, no prescribed pull-point interval, no prescribed limit, no fee, no
      deadline and no penalty. Those are fields the operator fills in from the current text
      of the instrument they are actually filing under. */
@@ -73,12 +73,15 @@
   var DATE_TERM_NOTE = "Print it as an “Expiry” or “Use by” date. In India it goes with the date of " +
     "manufacture or packing, and “Best before” may only be added as optional extra wording " +
     "(Labelling and Display Regulations 2020, reg. 5(10)(a)); in the Philippines use expiry, use-by " +
-    "or consume-before — “best before” is not one of the terms AO 2014-0030 (VI.A.8) names.";
+    "or consume-before — “best before” is not one of the terms AO 2014-0030 (VI.A.8) names. " +
+    "The date is shown here as year-month-day; write it on the label in the format the rule sets " +
+    "(India: DD/MM/YY, or month and year for a shelf life over 3 months; Philippines: day, month in " +
+    "words, year).";
 
   var LAYOUT_CAVEAT =
     "The study report below is THIS TOOL'S OWN working layout. It is not a reproduction of " +
     "any prescribed form, dossier annexe or laboratory report format, and no prescribed " +
-    "section, heading, order or wording is asserted anywhere in this tool. Check it against " +
+    "section, heading, order or wording of a report is asserted anywhere in this tool. Check it against " +
     "the form your authority or your customer actually asks for, as it reads today, before " +
     "you file or submit it.";
 

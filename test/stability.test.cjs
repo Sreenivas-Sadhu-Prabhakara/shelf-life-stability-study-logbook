@@ -535,3 +535,20 @@ test("the derived date is an expiry / use-by date, never only 'best before'", ()
   const app = require("node:fs").readFileSync(require.resolve("../assets/app.js"), "utf8");
   assert.doesNotMatch(app, /Best before for batch/);
 });
+
+/* ---- review, 29 December 2026 ---- */
+test("the date note says the shown date is not in the label format either country sets", () => {
+  assert.match(D.DATE_TERM_NOTE, /year-month-day/);
+  assert.match(D.DATE_TERM_NOTE, /DD\/MM\/YY/);
+  assert.match(D.DATE_TERM_NOTE, /month in words/);
+});
+
+test("no screen or report still says the tool cites no clause, now that it cites the date-wording ones", () => {
+  const fs = require("node:fs");
+  for (const f of ["../index.html", "../assets/app.js", "../assets/data.js"]) {
+    const t = fs.readFileSync(require.resolve(f), "utf8");
+    assert.doesNotMatch(t, /asserts nothing else about either/, f);
+    assert.doesNotMatch(t, /"No regulation number, clause/, f);
+    assert.doesNotMatch(t, /order or wording is asserted anywhere/, f);
+  }
+});

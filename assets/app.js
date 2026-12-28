@@ -762,7 +762,7 @@
       });
       d.appendChild(ul);
       d.appendChild(kvList(D.INSTRUMENT_FIELDS.map(function (f) { return [f.label, s.instrument[f.id]]; })));
-      d.appendChild(el("p", "why", "No regulation number, clause, interval, limit, fee, deadline or penalty is asserted by this tool. The references above are the operator's own."));
+      d.appendChild(el("p", "why", "Apart from the date-wording clauses quoted above, no regulation number, clause, interval, limit, fee, deadline or penalty is asserted by this tool. The references above are the operator's own."));
       return d;
     }
     return null;
